@@ -1,0 +1,7 @@
+{
+  "minimumTestedVersion": "1.5.28",
+  "protocolVersion": 1,
+  "executableName": "agy",
+  "arguments": ["acp"],
+  "documentationUrl": "https://antigravity.google/docs/cli/acp"
+}

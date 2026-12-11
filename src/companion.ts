@@ -2,6 +2,7 @@ import codexCompatibility from "./codex-compatibility.json";
 import opencodeCompatibility from "./opencode-compatibility.json";
 import deepseekCompatibility from "./deepseek-compatibility.json";
 import cursorCompatibility from "./cursor-compatibility.json";
+import antigravityCompatibility from "./antigravity-compatibility.json";
 
 export const DEXLY_COMPANION_HOST_NAME = "ai.dexly.companion";
 export const DEXLY_COMPANION_DISPLAY_NAME = "Dexly Companion";
@@ -47,6 +48,11 @@ export const DEXLY_DEEPSEEK_CREDENTIALS_HINT =
 export const DEXLY_CURSOR_COMPATIBILITY = cursorCompatibility;
 export const DEXLY_CURSOR_INSTALL_DOCS_URL = "https://cursor.com/docs/cli/installation";
 export const DEXLY_CURSOR_AUTH_COMMAND = "cursor-agent login";
+export const DEXLY_ANTIGRAVITY_COMPATIBILITY = antigravityCompatibility;
+export const DEXLY_ANTIGRAVITY_INSTALL_DOCS_URL = "https://antigravity.google/docs/getting-started";
+export const DEXLY_ANTIGRAVITY_AUTH_COMMAND = "agy login";
+export const DEXLY_ANTIGRAVITY_SSH_AUTH_COMMAND = "agy acp --login";
+export const DEXLY_ANTIGRAVITY_MINIMUM_COMPANION_VERSION = "2.1.0";
 export const DEXLY_AGENT_PROTOCOL_VERSION = 3;
 
 export type DexlyExtensionBuildChannel = "development" | "production";

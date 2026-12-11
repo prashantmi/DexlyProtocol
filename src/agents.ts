@@ -1,4 +1,4 @@
-export const DEXLY_AGENT_IDS = ["codex", "opencode", "deepseek", "cursor"] as const;
+export const DEXLY_AGENT_IDS = ["codex", "opencode", "deepseek", "cursor", "antigravity"] as const;
 
 export type DexlyAgentId = typeof DEXLY_AGENT_IDS[number];
 
@@ -123,6 +123,7 @@ export interface DexlyAgentCatalogEntry {
   protocol: DexlyAgentProtocol;
   beta: boolean;
   distribution: DexlyAgentDistribution;
+  supportsHostAuthentication: boolean;
   runtimeProfiles: DexlyAgentRuntimeProfile[];
 }
 
@@ -133,6 +134,7 @@ export const DEXLY_AGENT_CATALOG: Readonly<Record<DexlyAgentId, DexlyAgentCatalo
     protocol: "codex-app-server",
     beta: false,
     distribution: "managed",
+    supportsHostAuthentication: false,
     runtimeProfiles: ["code"]
   },
   opencode: {
@@ -141,6 +143,7 @@ export const DEXLY_AGENT_CATALOG: Readonly<Record<DexlyAgentId, DexlyAgentCatalo
     protocol: "acp-v1",
     beta: true,
     distribution: "managed",
+    supportsHostAuthentication: false,
     runtimeProfiles: ["code", "web-readonly"]
   },
   deepseek: {
@@ -149,6 +152,7 @@ export const DEXLY_AGENT_CATALOG: Readonly<Record<DexlyAgentId, DexlyAgentCatalo
     protocol: "acp-v1",
     beta: true,
     distribution: "managed",
+    supportsHostAuthentication: false,
     runtimeProfiles: ["code", "web-readonly"]
   },
   cursor: {
@@ -157,6 +161,16 @@ export const DEXLY_AGENT_CATALOG: Readonly<Record<DexlyAgentId, DexlyAgentCatalo
     protocol: "acp-v1",
     beta: true,
     distribution: "user-managed",
+    supportsHostAuthentication: true,
+    runtimeProfiles: ["code", "web-readonly"]
+  },
+  antigravity: {
+    id: "antigravity",
+    label: "Antigravity",
+    protocol: "acp-v1",
+    beta: true,
+    distribution: "user-managed",
+    supportsHostAuthentication: true,
     runtimeProfiles: ["code", "web-readonly"]
   }
 });
