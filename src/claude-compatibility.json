@@ -1,0 +1,11 @@
+{
+  "packageName": "@agentclientprotocol/claude-agent-acp",
+  "version": "0.117.1",
+  "protocolVersion": 1,
+  "minimumNodeVersion": "22.0.0",
+  "executableName": "claude-agent-acp",
+  "arguments": [],
+  "authStatusArguments": ["--cli", "auth", "status"],
+  "authLoginArguments": ["--cli", "auth", "login"],
+  "documentationUrl": "https://github.com/agentclientprotocol/claude-agent-acp"
+}

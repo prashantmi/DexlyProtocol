@@ -1,4 +1,4 @@
-export const DEXLY_AGENT_IDS = ["codex", "opencode", "deepseek", "cursor", "antigravity"] as const;
+export const DEXLY_AGENT_IDS = ["codex", "opencode", "deepseek", "cursor", "antigravity", "claude"] as const;
 
 export type DexlyAgentId = typeof DEXLY_AGENT_IDS[number];
 
@@ -170,6 +170,15 @@ export const DEXLY_AGENT_CATALOG: Readonly<Record<DexlyAgentId, DexlyAgentCatalo
     protocol: "acp-v1",
     beta: true,
     distribution: "user-managed",
+    supportsHostAuthentication: true,
+    runtimeProfiles: ["code", "web-readonly"]
+  },
+  claude: {
+    id: "claude",
+    label: "Claude Code",
+    protocol: "acp-v1",
+    beta: true,
+    distribution: "managed",
     supportsHostAuthentication: true,
     runtimeProfiles: ["code", "web-readonly"]
   }

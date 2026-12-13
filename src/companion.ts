@@ -3,6 +3,7 @@ import opencodeCompatibility from "./opencode-compatibility.json";
 import deepseekCompatibility from "./deepseek-compatibility.json";
 import cursorCompatibility from "./cursor-compatibility.json";
 import antigravityCompatibility from "./antigravity-compatibility.json";
+import claudeCompatibility from "./claude-compatibility.json";
 
 export const DEXLY_COMPANION_HOST_NAME = "ai.dexly.companion";
 export const DEXLY_COMPANION_DISPLAY_NAME = "Dexly Companion";
@@ -53,6 +54,17 @@ export const DEXLY_ANTIGRAVITY_INSTALL_DOCS_URL = "https://antigravity.google/do
 export const DEXLY_ANTIGRAVITY_AUTH_COMMAND = "agy login";
 export const DEXLY_ANTIGRAVITY_SSH_AUTH_COMMAND = "agy acp --login";
 export const DEXLY_ANTIGRAVITY_MINIMUM_COMPANION_VERSION = "2.1.0";
+export const DEXLY_CLAUDE_COMPATIBILITY = claudeCompatibility;
+export const DEXLY_CLAUDE_COMPATIBLE_VERSION = DEXLY_CLAUDE_COMPATIBILITY.version;
+export const DEXLY_CLAUDE_PACKAGE_SPEC =
+  `${DEXLY_CLAUDE_COMPATIBILITY.packageName}@${DEXLY_CLAUDE_COMPATIBLE_VERSION}`;
+export const DEXLY_CLAUDE_INSTALL_COMMAND =
+  `npx -y ${DEXLY_COMPANION_PACKAGE_NAME} install-claude`;
+// The managed adapter wraps the Claude Code CLI, so `claude auth login` and the
+// adapter's `--cli auth login` share the same ~/.claude credentials.
+export const DEXLY_CLAUDE_AUTH_COMMAND = "claude auth login";
+export const DEXLY_CLAUDE_INSTALL_DOCS_URL = "https://code.claude.com/docs/en/setup";
+export const DEXLY_CLAUDE_MINIMUM_COMPANION_VERSION = "2.2.0";
 export const DEXLY_AGENT_PROTOCOL_VERSION = 3;
 
 export type DexlyExtensionBuildChannel = "development" | "production";
