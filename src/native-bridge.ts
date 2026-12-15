@@ -41,12 +41,10 @@ export interface DexlyHostMetadata {
   codexVersion: string | null;
   codexInstalled: boolean;
   capabilities: DexlyHostCapabilities;
-  /** Present on agent-aware companions. Omission identifies a legacy Codex-only host. */
   agentProtocolVersion?: number;
   agents?: DexlyAgentDescriptor[];
   connectedAgentId?: DexlyAgentId | null;
   connectedAgentProfile?: DexlyAgentRuntimeProfile | null;
-  /** Stable Companion-owned cwd for profile-scoped sessions such as browser-only Web Assist. */
   profileWorkingDirectory?: string | null;
 }
 
@@ -161,9 +159,7 @@ export interface DexlyBridgeError {
   requestId: string | null;
   code: string;
   message: string;
-  /** Older companions omit this field; clients must treat omission as fatal. */
   fatal?: boolean;
-  /** Present for provider-scoped failures on agent-aware companions. */
   agentError?: DexlyAgentError;
   details?: unknown;
 }
@@ -179,11 +175,8 @@ export interface DexlyBridgeAgentJsonRpcMessage {
   payload: JsonRpcMessage;
 }
 
-/**
- * One bridge-safe fragment of a serialized JSON-RPC payload. Chrome limits
- * native-host-to-extension messages to 1 MiB, so the companion uses this
- * envelope whenever a complete `codex/jsonrpc` envelope would exceed it.
- */
+// CONSTRAINT: Chrome limits native-host-to-extension messages to 1 MiB, so the
+// companion fragments any serialized JSON-RPC envelope that would exceed it.
 export interface DexlyBridgeJsonRpcChunk {
   kind: "codex/jsonrpc-chunk";
   messageId: string;

@@ -20,8 +20,6 @@ export const DEXLY_CODEX_COMPATIBILITY = codexCompatibility;
 export const DEXLY_CODEX_COMPATIBLE_VERSION = DEXLY_CODEX_COMPATIBILITY.version;
 export const DEXLY_CODEX_PACKAGE_SPEC =
   `${DEXLY_CODEX_COMPATIBILITY.packageName}@${DEXLY_CODEX_COMPATIBLE_VERSION}`;
-// Installing an exact global npm package version handles first install, upgrade,
-// downgrade, and repair while keeping Dexly on the tested Codex contract.
 export const DEXLY_CODEX_INSTALL_COMMAND = `npm install -g ${DEXLY_CODEX_PACKAGE_SPEC}`;
 export const DEXLY_CODEX_UPGRADE_COMMAND = DEXLY_CODEX_INSTALL_COMMAND;
 export const DEXLY_CODEX_INSTALL_DOCS_URL =
@@ -33,8 +31,6 @@ export const DEXLY_OPENCODE_PACKAGE_SPEC =
 export const DEXLY_OPENCODE_INSTALL_COMMAND =
   `npx -y ${DEXLY_COMPANION_PACKAGE_NAME} install-opencode`;
 export const DEXLY_OPENCODE_AUTH_COMMAND = "opencode auth login";
-// OpenCode is capability-gated separately so Codex remains usable with older
-// Companion releases that predate the agent-neutral bridge.
 export const DEXLY_OPENCODE_MINIMUM_COMPANION_VERSION = "1.2.0";
 export const DEXLY_OPENCODE_WEB_MINIMUM_COMPANION_VERSION = "1.2.0";
 export const DEXLY_MULTI_AGENT_MINIMUM_COMPANION_VERSION = "1.3.0";
@@ -62,8 +58,6 @@ export const DEXLY_CLAUDE_PACKAGE_SPEC =
   `${DEXLY_CLAUDE_COMPATIBILITY.packageName}@${DEXLY_CLAUDE_COMPATIBLE_VERSION}`;
 export const DEXLY_CLAUDE_INSTALL_COMMAND =
   `npx -y ${DEXLY_COMPANION_PACKAGE_NAME} install-claude`;
-// The managed adapter wraps the Claude Code CLI, so `claude auth login` and the
-// adapter's `--cli auth login` share the same ~/.claude credentials.
 export const DEXLY_CLAUDE_AUTH_COMMAND = "claude auth login";
 export const DEXLY_CLAUDE_INSTALL_DOCS_URL = "https://code.claude.com/docs/en/setup";
 export const DEXLY_CLAUDE_MINIMUM_COMPANION_VERSION = "2.2.0";
@@ -72,7 +66,7 @@ export const DEXLY_AGENT_PROTOCOL_VERSION = 3;
 export type DexlyExtensionBuildChannel = "development" | "production";
 export type DexlyCompanionReleaseChannel = "latest" | "beta" | "canary";
 
-// These pinned unpacked-extension public keys keep Dexly's local development and
+// CONSTRAINT: Pinned unpacked-extension public keys keep local development and
 // production-candidate builds on stable Chrome extension ids for native messaging.
 export const DEXLY_DEV_EXTENSION_PUBLIC_KEY =
   "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6fpo7R5tslk/4402QrobrFaQUyW2jk+cgG60FE51YtcQUWtdI8WEyIZBg7bTkpwjt/cvcCWg6B5P/iOZNYoq0o3RxyeqT+8IjuYA0d2kYUaCOoshPsLdEvLTTr3SQ1bg0r2naivw92KxVgZ2fcZuS4kNy6qYhBCWitvTLvDVCnjRN13UT9buskxnsv0Cr+kh7vr/YXA2Boy2jwQyZXEDg9FvnSJF5yEAK6GLzlkvfIKXifxBSMdNaOVp8hKOxR9WjFTotBwZ6mgJXKCNgG+7Xd54xkWRaomU7CEohfvkmmxM9gpJ3S1VqmauogSbkzwCcJQJ1csdU/7TWQ4+hOuKLQIDAQAB";

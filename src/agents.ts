@@ -14,7 +14,6 @@ export type DexlyAgentPermissionScope = "once" | "persistent";
 
 export type DexlyAgentDistribution = "managed" | "user-managed";
 
-/** Authentication state observed by the Companion without retaining account identity. */
 export type DexlyAgentAuthenticationStatus = "unknown" | "required" | "authenticated";
 
 export type DexlyAgentErrorCategory =
@@ -44,10 +43,6 @@ export type DexlyAgentErrorAction =
   | "remain-on-current-agent"
   | "none";
 
-/**
- * Serializable provider failure safe to carry across the native bridge.
- * Diagnostic text must be bounded and redacted by the process that owns it.
- */
 export interface DexlyAgentError {
   code: string;
   category: DexlyAgentErrorCategory;
@@ -77,7 +72,6 @@ export interface DexlyAgentCapabilities {
   resumeSession: boolean;
   sessionConfig: boolean;
   permissions: boolean;
-  /** How assistant content is delivered by this provider. Defaults to delta. */
   messageDelivery?: DexlyAgentMessageDelivery;
   listSessions?: boolean;
   closeSession?: boolean;
@@ -89,11 +83,8 @@ export interface DexlyAgentCapabilities {
   userQuestions?: boolean;
   planApproval?: boolean;
   providerNotifications?: boolean;
-  /** Omitted by older Companions that only support the default code profile. */
   runtimeProfiles?: DexlyAgentRuntimeProfile[];
-  /** Omitted by older Companions that do not advertise Web Assist support. */
   structuredOutput?: DexlyAgentStructuredOutputMode;
-  /** Present only when the provider/profile passed Dexly's Web safety contract. */
   webSafety?: DexlyAgentWebSafety;
 }
 
@@ -110,7 +101,6 @@ export interface DexlyAgentDescriptor {
   requiredVersion: string | null;
   distribution?: DexlyAgentDistribution;
   authenticationStatus?: DexlyAgentAuthenticationStatus;
-  /** Optional non-PII subscription tier label (e.g., "Free", "Pro") reported by the local agent CLI. */
   subscriptionTier?: string | null;
   authCommand?: string | null;
   installCommand?: string | null;
