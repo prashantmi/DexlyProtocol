@@ -14,6 +14,7 @@ export type DexlyBridgeHostAction =
   | "host/disconnect"
   | "host/update"
   | "host/authenticate-agent"
+  | "host/trust-workspace"
   | "host/install-agent"
   | "host/install-codex";
 export type DexlyBridgeMessageKind =
@@ -32,6 +33,7 @@ export interface DexlyHostCapabilities {
   agents?: boolean;
   installAgent?: boolean;
   authenticateAgent?: boolean;
+  trustWorkspace?: boolean;
 }
 
 export interface DexlyHostMetadata {
@@ -73,6 +75,11 @@ export interface DexlyHostAuthenticateAgentParams {
   agentId: DexlyAgentId;
 }
 
+export interface DexlyHostTrustWorkspaceParams {
+  agentId: DexlyAgentId;
+  workspacePath: string;
+}
+
 export interface DexlyHostUpdateParams {
   distTag: string;
   version?: string | null;
@@ -100,12 +107,19 @@ export interface DexlyHostAuthenticateAgentResult extends DexlyHostMetadata {
   authenticationStatus: DexlyAgentAuthenticationStatus;
 }
 
+export interface DexlyHostTrustWorkspaceResult extends DexlyHostMetadata {
+  trusted: true;
+  agentId: DexlyAgentId;
+  workspacePath: string;
+}
+
 export type DexlyBridgeRequestMap = {
   "host/health": undefined;
   "host/connect": DexlyHostConnectParams | undefined;
   "host/disconnect": undefined;
   "host/update": DexlyHostUpdateParams;
   "host/authenticate-agent": DexlyHostAuthenticateAgentParams;
+  "host/trust-workspace": DexlyHostTrustWorkspaceParams;
   "host/install-agent": DexlyHostInstallAgentParams;
   "host/install-codex": undefined;
 };
@@ -116,6 +130,7 @@ export type DexlyBridgeResultMap = {
   "host/disconnect": DexlyHostDisconnectResult;
   "host/update": DexlyHostUpdateResult;
   "host/authenticate-agent": DexlyHostAuthenticateAgentResult;
+  "host/trust-workspace": DexlyHostTrustWorkspaceResult;
   "host/install-agent": DexlyHostInstallAgentResult;
   "host/install-codex": DexlyHostInstallCodexResult;
 };
@@ -223,6 +238,12 @@ export function isDexlyBridgeRequest(value: unknown): value is DexlyBridgeReques
       return typeof candidate.params === "object"
         && candidate.params != null
         && isDexlyAgentId((candidate.params as { agentId?: unknown }).agentId);
+    case "host/trust-workspace":
+      return typeof candidate.params === "object"
+        && candidate.params != null
+        && isDexlyAgentId((candidate.params as { agentId?: unknown }).agentId)
+        && typeof (candidate.params as { workspacePath?: unknown }).workspacePath === "string"
+        && (candidate.params as { workspacePath: string }).workspacePath.trim().length > 0;
     case "host/update":
       return typeof candidate.params === "object"
         && candidate.params != null

@@ -47,6 +47,8 @@ export const DEXLY_DEEPSEEK_INSTALL_COMMAND =
 export const DEXLY_DEEPSEEK_CREDENTIALS_HINT =
   "Set DEEPSEEK_API_KEY in the launch environment or store it in $DSH_HOME/.credentials.yaml.";
 export const DEXLY_CURSOR_COMPATIBILITY = cursorCompatibility;
+export const DEXLY_CURSOR_INSTALL_COMMAND =
+  `npx -y ${DEXLY_COMPANION_PACKAGE_NAME} install-cursor`;
 export const DEXLY_CURSOR_INSTALL_DOCS_URL = "https://cursor.com/docs/cli/installation";
 export const DEXLY_CURSOR_AUTH_COMMAND = "cursor-agent login";
 export const DEXLY_ANTIGRAVITY_COMPATIBILITY = antigravityCompatibility;

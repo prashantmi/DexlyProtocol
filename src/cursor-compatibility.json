@@ -3,5 +3,8 @@
   "protocolVersion": 1,
   "executableName": "cursor-agent",
   "arguments": ["acp"],
-  "documentationUrl": "https://prod.cursor.com/docs/cli/acp"
+  "documentationUrl": "https://prod.cursor.com/docs/cli/acp",
+  "installerScriptUrl": "https://cursor.com/install",
+  "windowsInstallerScriptUrl": "https://cursor.com/install?win32=true",
+  "downloadBaseUrl": "https://downloads.cursor.com/lab"
 }

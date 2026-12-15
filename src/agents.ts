@@ -110,6 +110,8 @@ export interface DexlyAgentDescriptor {
   requiredVersion: string | null;
   distribution?: DexlyAgentDistribution;
   authenticationStatus?: DexlyAgentAuthenticationStatus;
+  /** Optional non-PII subscription tier label (e.g., "Free", "Pro") reported by the local agent CLI. */
+  subscriptionTier?: string | null;
   authCommand?: string | null;
   installCommand?: string | null;
   minimumNodeVersion?: string | null;
@@ -160,7 +162,7 @@ export const DEXLY_AGENT_CATALOG: Readonly<Record<DexlyAgentId, DexlyAgentCatalo
     label: "Cursor Agent",
     protocol: "acp-v1",
     beta: true,
-    distribution: "user-managed",
+    distribution: "managed",
     supportsHostAuthentication: true,
     runtimeProfiles: ["code", "web-readonly"]
   },
