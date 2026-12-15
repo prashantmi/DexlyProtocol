@@ -48,10 +48,16 @@ export interface CodexThread {
 
 export type TurnStatus = "completed" | "interrupted" | "failed" | "inProgress";
 
+export interface CodexTurnError {
+  message?: string | null;
+  codexErrorInfo?: unknown | null;
+  additionalDetails?: string | null;
+}
+
 export interface CodexTurn {
   id: string;
   status: TurnStatus;
-  error: unknown;
+  error: CodexTurnError | unknown;
 }
 
 export interface ThreadStartOrResumeResponse {
@@ -422,7 +428,124 @@ export interface TerminalInteractionNotification {
 }
 
 export interface ErrorNotification {
+  /** Legacy flat error shape. */
+  message?: string | null;
+  /** Upstream Codex v2 app-server `ErrorNotification` payload. */
+  error?: CodexTurnError | string | null;
+  willRetry?: boolean;
+  threadId?: string | null;
+  turnId?: string | null;
+}
+
+export interface CodexErrorDetails {
+  message: string | null;
+  code: string | null;
+  subreason: string | null;
+  additionalDetails: string | null;
+}
+
+function unwrapCodexErrorJsonString(rawText: string): {
   message: string;
+  code: string | null;
+  subreason: string | null;
+} {
+  const trimmed = rawText.trim();
+  if (!trimmed.startsWith("{")) {
+    return { message: trimmed, code: null, subreason: null };
+  }
+
+  try {
+    const parsed = JSON.parse(trimmed) as {
+      message?: unknown;
+      code?: unknown;
+      subreason?: unknown;
+      error?: { message?: unknown; code?: unknown; subreason?: unknown } | null;
+    };
+    const nested = parsed.error && typeof parsed.error === "object" ? parsed.error : null;
+    const message =
+      typeof nested?.message === "string" && nested.message.trim().length > 0
+        ? nested.message.trim()
+        : typeof parsed.message === "string" && parsed.message.trim().length > 0
+          ? parsed.message.trim()
+          : trimmed;
+    const code =
+      typeof nested?.code === "string" && nested.code.trim().length > 0
+        ? nested.code.trim()
+        : typeof parsed.code === "string" && parsed.code.trim().length > 0
+          ? parsed.code.trim()
+          : null;
+    const subreason =
+      typeof nested?.subreason === "string" && nested.subreason.trim().length > 0
+        ? nested.subreason.trim()
+        : typeof parsed.subreason === "string" && parsed.subreason.trim().length > 0
+          ? parsed.subreason.trim()
+          : null;
+    return { message, code, subreason };
+  } catch {
+    return { message: trimmed, code: null, subreason: null };
+  }
+}
+
+/**
+ * Extracts normalized error text and structured codes from either Codex v2
+ * `TurnError`/`ErrorNotification` payloads or legacy `{ message }` objects.
+ */
+export function parseCodexErrorDetails(payload: unknown): CodexErrorDetails {
+  if (typeof payload === "string") {
+    if (payload.trim().length === 0) {
+      return { message: null, code: null, subreason: null, additionalDetails: null };
+    }
+    const unwrapped = unwrapCodexErrorJsonString(payload);
+    return { ...unwrapped, additionalDetails: null };
+  }
+
+  if (!payload || typeof payload !== "object") {
+    return { message: null, code: null, subreason: null, additionalDetails: null };
+  }
+
+  const record = payload as {
+    message?: unknown;
+    error?: unknown;
+    codexErrorInfo?: unknown;
+    additionalDetails?: unknown;
+  };
+  const additionalDetails =
+    typeof record.additionalDetails === "string" && record.additionalDetails.trim().length > 0
+      ? record.additionalDetails.trim()
+      : null;
+
+  if (record.error !== undefined && record.error !== null) {
+    const nested = parseCodexErrorDetails(record.error);
+    if (nested.message) {
+      return {
+        message: nested.message,
+        code: nested.code,
+        subreason: nested.subreason,
+        additionalDetails: nested.additionalDetails ?? additionalDetails
+      };
+    }
+  }
+
+  if (typeof record.message === "string" && record.message.trim().length > 0) {
+    const unwrapped = unwrapCodexErrorJsonString(record.message);
+    return {
+      message: unwrapped.message,
+      code: unwrapped.code,
+      subreason: unwrapped.subreason,
+      additionalDetails
+    };
+  }
+
+  if (additionalDetails) {
+    const unwrapped = unwrapCodexErrorJsonString(additionalDetails);
+    return { ...unwrapped, additionalDetails };
+  }
+
+  return { message: null, code: null, subreason: null, additionalDetails: null };
+}
+
+export function extractCodexErrorMessage(payload: unknown): string | null {
+  return parseCodexErrorDetails(payload).message;
 }
 
 export type TurnPlanStepStatus = "pending" | "inProgress" | "completed";
